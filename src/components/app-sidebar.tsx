@@ -76,6 +76,7 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
                 <DropLogo className="hidden h-7 w-7 shrink-0 group-data-[collapsible=icon]:block" />
                 <Wordmark
                   size="sm"
+                  dark
                   className="group-data-[collapsible=icon]:hidden"
                 />
               </Link>
@@ -136,14 +137,14 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
         {user ? (
           <>
             <div className="flex items-center gap-2 px-2 py-1 group-data-[collapsible=icon]:justify-center">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blood-100 text-xs font-bold text-blood-700">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blood-600 text-xs font-bold text-white">
                 {initials}
               </span>
               <span className="grid flex-1 text-left text-xs leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate font-semibold text-sidebar-foreground">
                   {user.name}
                 </span>
-                <span className="truncate text-muted-foreground">
+                <span className="truncate text-sidebar-foreground/60">
                   {user.email}
                 </span>
               </span>
@@ -160,7 +161,7 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
             </SidebarMenu>
           </>
         ) : (
-          <p className="px-2 py-1 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
+          <p className="px-2 py-1 text-xs leading-relaxed text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
             Sign in to pledge, post requests and manage stock.
           </p>
         )}
