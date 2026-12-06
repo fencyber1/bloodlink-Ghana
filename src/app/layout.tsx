@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { cookies } from "next/headers";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -58,6 +59,9 @@ export default async function RootLayout({
   // prerendered shell.
   await connection();
   const user = await getUser();
+  // Closed on the first visit; the sidebar's own cookie remembers a manual toggle.
+  const sidebarDefaultOpen =
+    (await cookies()).get("sidebar_state")?.value === "true";
 
   return (
     <html
@@ -72,7 +76,7 @@ export default async function RootLayout({
     >
       <body className="font-sans">
         <TooltipProvider>
-          <SidebarProvider>
+          <SidebarProvider defaultOpen={sidebarDefaultOpen}>
             <AppSidebar
               user={
                 user
