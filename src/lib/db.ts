@@ -1,10 +1,19 @@
 import { DatabaseSync } from "node:sqlite";
 import { scryptSync } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { BLOOD_TYPES } from "./blood";
 
-const DB_DIR = path.join(process.cwd(), "data");
+// Serverless hosts (Vercel) mount the project folder read-only, so SQLite has
+// to live in the writable temp dir there. It is ephemeral (resets when the
+// function instance restarts) but keeps the demo app functional. Set
+// BLOODLINK_DATA_DIR to point at a persistent volume when one exists.
+const DB_DIR =
+  process.env.BLOODLINK_DATA_DIR ??
+  (process.env.VERCEL
+    ? path.join(os.tmpdir(), "bloodlink-data")
+    : path.join(process.cwd(), "data"));
 const DB_PATH = path.join(DB_DIR, "bloodlink.db");
 
 const SCHEMA = `
