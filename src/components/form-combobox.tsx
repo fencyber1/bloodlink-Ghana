@@ -28,6 +28,7 @@ export function FormCombobox({
   disabled = false,
   clearable = false,
   className,
+  inputClassName,
 }: {
   name: string;
   options: readonly string[];
@@ -37,6 +38,7 @@ export function FormCombobox({
   disabled?: boolean;
   clearable?: boolean;
   className?: string;
+  inputClassName?: string;
 }) {
   return (
     <div className={cn("w-full", className)}>
@@ -48,7 +50,7 @@ export function FormCombobox({
         defaultValue={defaultValue ? defaultValue : null}
       >
         <ComboboxInput
-          className="w-full"
+          className={cn("w-full", inputClassName)}
           placeholder={placeholder}
           disabled={disabled}
           showClear={clearable}
