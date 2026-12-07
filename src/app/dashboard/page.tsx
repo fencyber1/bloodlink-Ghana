@@ -23,7 +23,7 @@ import {
 import { ALL_CITIES, BLOOD_TYPES, GHANA_REGIONS, daysSinceLastDonation, isEligibleToDonate } from "@/lib/blood";
 import { timeAgo } from "@/lib/format";
 import { BloodBadge, StatusBadge, UrgencyBadge } from "@/components/badges";
-import { EmptyState, Field, Notice } from "@/components/ui";
+import { EmptyState, Field, Notice, PageHero } from "@/components/ui";
 import { Card } from "@/components/ui/card";
 import { StockChart } from "@/components/stock-chart";
 import { FormCombobox } from "@/components/form-combobox";
@@ -58,28 +58,30 @@ export default async function DashboardPage({
   const notifications = getNotifications(user.id);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-zinc-500">
-            {user.role === "hospital" ? "Facility console" : user.role === "admin" ? "Administration" : "Donor hub"}
-          </p>
-          <h1 className="mt-1.5 text-3xl font-bold text-zinc-900 sm:text-4xl">
-            Hello, {user.name.split(" ")[0]}
-          </h1>
-          <p className="mt-1 text-sm text-zinc-500">
-            {user.email} · {user.phone}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/requests/new" className="btn btn-primary">
-            Post a request
-          </Link>
-          <Link href="/requests" className="btn btn-ghost">
-            Browse requests
-          </Link>
-        </div>
-      </div>
+    <div>
+      <PageHero
+        eyebrow={
+          user.role === "hospital"
+            ? "Facility console"
+            : user.role === "admin"
+              ? "Administration"
+              : "Donor hub"
+        }
+        title={`Hello, ${user.name.split(" ")[0]}`}
+        subtitle={`${user.email} · ${user.phone}`}
+        aside={
+          <div className="flex flex-wrap gap-2">
+            <Link href="/requests/new" className="btn btn-primary">
+              Post a request
+            </Link>
+            <Link href="/requests" className="btn border border-white/30 text-white hover:bg-white/10">
+              Browse requests
+            </Link>
+          </div>
+        }
+      />
+
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
 
       <div className="mt-6 space-y-4">
         {error && <Notice kind="error">{error}</Notice>}
@@ -147,6 +149,7 @@ export default async function DashboardPage({
         <HospitalDashboard user={user} stock={one(sp, "stock")} />
       )}
       {user.role === "admin" && <AdminDashboard />}
+      </div>
     </div>
   );
 }
@@ -568,9 +571,11 @@ function AdminDashboard() {
 
 function Kpi({ value, label }: { value: number; label: string }) {
   return (
-    <Card className="gap-0 p-5">
-      <div className="text-3xl font-bold tabular-nums text-zinc-900">{value}</div>
+    <div className="rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
+      <div className="font-heading text-3xl font-extrabold tabular-nums text-zinc-900">
+        {value}
+      </div>
       <div className="mt-1 text-sm text-zinc-500">{label}</div>
-    </Card>
+    </div>
   );
 }

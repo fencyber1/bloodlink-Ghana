@@ -9,7 +9,7 @@ import { findCompatibleDonors, getRequest, getResponsesForRequest, syncEscalatio
 import { daysSinceLastDonation, distanceKm, formatDistance, isEligibleToDonate, ESCALATION_LABELS } from "@/lib/blood";
 import { formatDateTime, timeAgo } from "@/lib/format";
 import { BloodBadge, StatusBadge, UrgencyBadge } from "@/components/badges";
-import { Notice } from "@/components/ui";
+import { Notice, PageHero } from "@/components/ui";
 import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = { title: "Blood request" };
@@ -67,10 +67,24 @@ export default async function RequestDetailPage({
   const isClosed = request.status !== "open";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div>
+      <PageHero
+        eyebrow="Blood request"
+        title={`${request.units_needed} unit${request.units_needed === 1 ? "" : "s"} of ${request.blood_type} needed`}
+        subtitle={`${request.hospital_name} · ${request.city}, ${request.region}`}
+        aside={
+          <div className="flex flex-wrap items-center gap-2">
+            <UrgencyBadge urgency={request.urgency} />
+            <StatusBadge status={request.status} />
+            <BloodBadge type={request.blood_type} size="lg" />
+          </div>
+        }
+      />
+
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Link
         href="/requests"
-        className="text-sm font-semibold text-zinc-500 hover:text-zinc-900"
+        className="text-sm font-semibold text-zinc-500 transition hover:text-zinc-900"
       >
         ← All blood requests
       </Link>
@@ -128,23 +142,8 @@ export default async function RequestDetailPage({
         <Card
           className={`gap-0 p-6 ${request.urgency === "critical" || request.urgency === "urgent" ? "border-l-4 border-l-blood-600" : ""}`}
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <UrgencyBadge urgency={request.urgency} />
-            <StatusBadge status={request.status} />
-            <span className="ml-auto">
-              <BloodBadge type={request.blood_type} size="lg" />
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-2xl font-bold text-zinc-900 sm:text-3xl">
-            {request.units_needed} unit{request.units_needed === 1 ? "" : "s"} of{" "}
-            {request.blood_type} needed
-          </h1>
-          <p className="mt-1.5 text-base font-semibold text-zinc-700">
-            {request.hospital_name}
-          </p>
           <p className="text-sm text-zinc-500">
-            {request.city}, {request.region} · Patient reference:{" "}
+            Patient reference:{" "}
             <span className="font-medium text-zinc-700">{request.patient_name}</span>
           </p>
 
@@ -424,6 +423,7 @@ export default async function RequestDetailPage({
             })}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

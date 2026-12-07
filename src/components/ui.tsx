@@ -35,6 +35,57 @@ export function PageHeader({
   );
 }
 
+/**
+ * Dark editorial page hero used across the app: brand eyebrow, fluid heading,
+ * optional subtitle, inline stats/actions (children) and an aside CTA.
+ */
+export function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  children,
+  aside,
+}: {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  children?: ReactNode;
+  aside?: ReactNode;
+}) {
+  return (
+    <section className="relative overflow-hidden bg-[#14090b] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_100%_0%,rgba(200,16,46,0.42)_0%,rgba(20,9,11,0)_62%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.06] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]"
+      />
+      <div className="relative mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 py-10 sm:px-6 sm:py-14">
+        <div className="max-w-2xl">
+          {eyebrow && (
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-blood-300">
+              <span className="h-px w-6 bg-blood-500" aria-hidden="true" />
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="mt-3 font-heading text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+              {subtitle}
+            </p>
+          )}
+          {children}
+        </div>
+        {aside && <div className="shrink-0">{aside}</div>}
+      </div>
+    </section>
+  );
+}
+
 export function Notice({
   kind = "info",
   children,
