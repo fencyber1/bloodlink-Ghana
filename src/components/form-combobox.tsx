@@ -50,7 +50,7 @@ export function FormCombobox({
         defaultValue={defaultValue ? defaultValue : null}
       >
         <ComboboxInput
-          className={cn("w-full", inputClassName)}
+          className={cn("h-12 w-full rounded-xl bg-white", inputClassName)}
           placeholder={placeholder}
           disabled={disabled}
           showClear={clearable}

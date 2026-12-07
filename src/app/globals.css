@@ -127,6 +127,7 @@
 
   .field {
     width: 100%;
+    min-height: 3rem;
     border-radius: 0.75rem;
     border: 1px solid #e9c3cb;
     background: white;

@@ -171,7 +171,6 @@ export default async function DonorsPage({
                 defaultValue={bloodType}
                 placeholder="Any blood type"
                 clearable
-                inputClassName="h-12 rounded-xl border-zinc-200 bg-white text-[15px]"
               />
             </label>
             <label className="block">
@@ -182,7 +181,6 @@ export default async function DonorsPage({
                 defaultValue={region}
                 placeholder="Any region"
                 clearable
-                inputClassName="h-12 rounded-xl border-zinc-200 bg-white text-[15px]"
               />
             </label>
 
@@ -214,7 +212,6 @@ export default async function DonorsPage({
                 defaultValue={near}
                 placeholder="Anywhere in Ghana"
                 clearable
-                inputClassName="h-12 rounded-xl border-zinc-200 bg-white text-[15px]"
               />
             </label>
             <label className="block">

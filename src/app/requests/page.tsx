@@ -112,7 +112,6 @@ export default async function RequestsPage({
                 defaultValue={bloodType}
                 placeholder="Any blood type"
                 clearable
-                inputClassName="h-12 rounded-xl border-zinc-200 bg-white text-[15px]"
               />
             </label>
             <label className="block">
@@ -123,7 +122,6 @@ export default async function RequestsPage({
                 defaultValue={region}
                 placeholder="Any region"
                 clearable
-                inputClassName="h-12 rounded-xl border-zinc-200 bg-white text-[15px]"
               />
             </label>
             <label className="block">
