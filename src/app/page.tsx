@@ -3,7 +3,6 @@ import { getStats, listOpenRequests } from "@/lib/queries";
 import { BLOOD_TYPES, canDonateTo } from "@/lib/blood";
 import { BloodBadge, UrgencyBadge } from "@/components/badges";
 import { Card } from "@/components/ui/card";
-import { Wordmark } from "@/components/wordmark";
 import { HeroVideo } from "@/components/hero-video";
 
 const STEPS = [
@@ -36,9 +35,7 @@ export default async function HomePage() {
 
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="max-w-3xl">
-            <Wordmark size="lg" dark />
-
-            <h1 className="mt-4 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
               Matching blood donors with hospitals, region by region
             </h1>
 
