@@ -45,7 +45,6 @@ export function FormCombobox({
       <Combobox
         items={options}
         name={name}
-        required={required}
         disabled={disabled}
         defaultValue={defaultValue ? defaultValue : null}
       >
@@ -54,6 +53,7 @@ export function FormCombobox({
           placeholder={placeholder}
           disabled={disabled}
           showClear={clearable}
+          aria-required={required || undefined}
         />
         <ComboboxContent>
           <ComboboxEmpty>No results found.</ComboboxEmpty>

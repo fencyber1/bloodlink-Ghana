@@ -39,6 +39,21 @@ npm start       # serve the production build
 npm run lint    # eslint
 ```
 
+## Deployment
+
+The app needs a **writable, persistent** location for its SQLite file.
+
+- Locally it lives at `data/bloodlink.db`.
+- Set `BLOODLINK_DATA_DIR` to use another location (for example a mounted volume).
+- On serverless hosts such as Vercel the project folder is read-only, so the app
+  falls back to the writable temp dir (`os.tmpdir()`). That keeps the site
+  running, but the data is **ephemeral and per-instance**: accounts registered
+  against one function instance disappear when it restarts, and a later login
+  can fail with "No account found for that email."
+  For reliable accounts and sessions, deploy to a host with a persistent disk
+  (Render, Railway, Fly.io with a volume) and point `BLOODLINK_DATA_DIR` at it,
+  or move the database to a hosted service (Turso/libSQL or Postgres).
+
 ## Demo accounts
 
 | Role     | Email                    | Password     |

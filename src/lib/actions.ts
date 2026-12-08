@@ -102,8 +102,11 @@ export async function loginAction(formData: FormData): Promise<void> {
     .prepare("SELECT id, password_hash FROM users WHERE email = ?")
     .get(email) as { id: number; password_hash: string } | undefined;
 
-  if (!user || !verifyPassword(password, user.password_hash)) {
-    fail(path, "Incorrect email or password.");
+  if (!user) {
+    fail(path, "No account found for that email. Register first.");
+  }
+  if (!verifyPassword(password, user.password_hash)) {
+    fail(path, "Incorrect password. Try again.");
   }
 
   await createSession(user.id);
